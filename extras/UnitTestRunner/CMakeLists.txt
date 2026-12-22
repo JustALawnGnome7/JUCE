@@ -30,7 +30,15 @@
 #
 # ==============================================================================
 
+# The PipeWire tests are only built if the PipeWire headers are available
+find_package(PkgConfig QUIET)
+
+if(PkgConfig_FOUND)
+    pkg_check_modules(JUCE_UNIT_TEST_PIPEWIRE QUIET libpipewire-0.3)
+endif()
+
 juce_add_console_app(UnitTestRunner
+    NEEDS_PIPEWIRE "${JUCE_UNIT_TEST_PIPEWIRE_FOUND}"
     NEEDS_WEB_BROWSER FALSE
     NEEDS_CURL FALSE)
 

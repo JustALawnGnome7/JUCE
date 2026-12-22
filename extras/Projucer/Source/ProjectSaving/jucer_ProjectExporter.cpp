@@ -641,6 +641,16 @@ static bool isLoadCurlSymbolsLazilyEnabled (Project& project)
             && project.isConfigFlagEnabled ("JUCE_LOAD_CURL_SYMBOLS_LAZILY", false));
 }
 
+static bool isPipeWireEnabled (const ProjectExporter& exporter)
+{
+    static String audioDevicesModule ("juce_audio_devices");
+    const auto& project = exporter.getProject();
+
+    return (project.getEnabledModules().isModuleEnabled (audioDevicesModule)
+            && (project.isConfigFlagEnabled ("JUCE_PIPEWIRE", false)
+                || exporter.getAllPreprocessorDefs().getValue ("JUCE_PIPEWIRE", "0").getIntValue() != 0));
+}
+
 std::vector<PackageDependency> ProjectExporter::getLinuxPackages (PackageDependencyType type) const
 {
     auto packages = linuxPackages;
@@ -655,6 +665,10 @@ std::vector<PackageDependency> ProjectExporter::getLinuxPackages (PackageDepende
         packages.add ("gtk+-x11-3.0");
         dependencies.push_back (PackageDependency { "webkit2gtk-4.1", "webkit2gtk-4.0" });
     }
+
+    // the PipeWire library is loaded at runtime
+    if (isPipeWireEnabled (*this) && type == PackageDependencyType::compile)
+        packages.add ("libpipewire-0.3");
 
     if (isOpenGLESEnabled (*this))
     {

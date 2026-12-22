@@ -176,6 +176,18 @@
  #define JUCE_JACK 0
 #endif
 
+/** Config: JUCE_PIPEWIRE
+    Enables native PipeWire audio devices (Linux only).
+
+    This requires the PipeWire headers at build time. The library itself is loaded at runtime if
+    it's available, so programs that enable this will still run on systems without PipeWire.
+
+    If you're using CMake, pass NEEDS_PIPEWIRE TRUE to juce_add_* rather than setting this directly.
+*/
+#ifndef JUCE_PIPEWIRE
+ #define JUCE_PIPEWIRE 0
+#endif
+
 /** Config: JUCE_USE_ANDROID_OBOE
     Enables Oboe devices (Android only).
 */

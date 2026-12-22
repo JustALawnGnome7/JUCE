@@ -171,6 +171,39 @@
   #include "native/juce_ALSA_weak_linux.h"
   #include "native/juce_ALSA_linux.cpp"
  #endif
+
+ #if JUCE_LINUX && JUCE_PIPEWIRE
+  /* Got an include error here? If so, you've either not got the PipeWire headers installed, or
+     you've not got your paths set up correctly to find them.
+
+     The package you need to install to get PipeWire support is "libpipewire-0.3-dev".
+
+     If you're using CMake, make sure that you're passing NEEDS_PIPEWIRE TRUE to juce_add_*.
+
+     If you don't want to build JUCE with PipeWire support, just set the JUCE_PIPEWIRE flag to 0.
+  */
+  JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE ("-Wpedantic",
+                                       "-Wsign-conversion",
+                                       "-Wshorten-64-to-32",
+                                       "-Wmissing-field-initializers",
+                                       "-Wc99-extensions",
+                                       "-Wc++20-extensions",
+                                       "-Wgnu-case-range",
+                                       "-Wgnu-statement-expression-from-macro-expansion",
+                                       "-Wgnu-zero-variadic-macro-arguments")
+  #include <pipewire/pipewire.h>
+  #include <pipewire/filter.h>
+  #include <pipewire/extensions/metadata.h>
+  JUCE_END_IGNORE_WARNINGS_GCC_LIKE
+
+  // The inline functions in the PipeWire headers are macros in some versions
+  JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE ("-Wpedantic",
+                                       "-Wc++20-extensions",
+                                       "-Wgnu-statement-expression-from-macro-expansion",
+                                       "-Wgnu-zero-variadic-macro-arguments")
+  #include "native/juce_PipeWire_linux.cpp"
+  JUCE_END_IGNORE_WARNINGS_GCC_LIKE
+ #endif
  #undef SIZEOF
 
 //==============================================================================
@@ -289,4 +322,8 @@ namespace juce
 
 #if JUCE_UNIT_TESTS
  #include "midi_io/juce_ScheduledEventThread_test.cpp"
+
+ #if JUCE_LINUX && JUCE_PIPEWIRE
+  #include "native/juce_PipeWire_linux_test.cpp"
+ #endif
 #endif

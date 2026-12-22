@@ -436,6 +436,12 @@ attributes directly to these creation functions, rather than adding them later.
   embedded Arm boards. It has no effect on other platforms: iOS and Android always use OpenGL ES,
   and macOS and Windows never do.
 
+`NEEDS_PIPEWIRE`
+- On Linux, set this to `TRUE` to add PipeWire to the available audio device types. This sets
+  `JUCE_PIPEWIRE=1` on the target and adds the include paths of the `libpipewire-0.3` pkg-config
+  package. The library isn't linked. Instead, it is loaded at runtime if it's available, so the
+  target will still run on systems without PipeWire.
+
 `NEEDS_WEBVIEW2`
 - On Windows, JUCE may or may not need to link to WebView2 depending on the compile definitions that
   are set on a JUCE target. By default, we don't link WebView2 because you might not need it, but

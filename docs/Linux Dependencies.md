@@ -24,6 +24,7 @@ or
 #### juce_audio_devices
 - libasound2-dev
 - libjack-jackd2-dev (unless `JUCE_JACK=0`)
+- libpipewire-0.3-dev (if `JUCE_PIPEWIRE=1`; available on Ubuntu 22.04 and later)
 
 #### juce_audio_processors
 - ladspa-sdk (if `JUCE_PLUGINHOST_LADSPA=1`)

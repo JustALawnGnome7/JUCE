@@ -106,6 +106,15 @@ void AudioIODeviceType::callDeviceChangeListeners()
  AudioIODeviceType* AudioIODeviceType::createAudioIODeviceType_JACK()         { return nullptr; }
 #endif
 
+#if JUCE_LINUX && JUCE_PIPEWIRE
+ AudioIODeviceType* AudioIODeviceType::createAudioIODeviceType_PipeWire()
+ {
+     return PipeWireClasses::Library::get() != nullptr ? new PipeWireClasses::PipeWireAudioIODeviceType() : nullptr;
+ }
+#else
+ AudioIODeviceType* AudioIODeviceType::createAudioIODeviceType_PipeWire()     { return nullptr; }
+#endif
+
 #if JUCE_ANDROID
  AudioIODeviceType* AudioIODeviceType::createAudioIODeviceType_Android()
  {
